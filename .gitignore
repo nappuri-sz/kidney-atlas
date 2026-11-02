@@ -1,0 +1,6 @@
+.playwright-mcp/
+.DS_Store
+scratch/
+*.mp4
+*.mov
+*.webm

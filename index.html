@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ed">
+  <title>Inside a bacterium · Cell Atlas</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/three.js"></script>
+  <script defer src="bacteria.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <button id="toggle-left" class="panel-toggle left" aria-controls="chapters" aria-expanded="true" aria-label="Hide step navigation" title="Hide step navigation"><span class="panel-icon" aria-hidden="true"></span></button>
+    <a class="brand" href="index.html" aria-label="Cell Atlas home"><img class="university-logo" src="tsinghua.svg" alt="Tsinghua University" width="28" height="28"><span id="nav-title" class="brand-name">The bacterium</span></a>
+    <div class="header-tools">
+      <button id="sources-open" class="about-button" aria-label="About the model" title="About the model">ⓘ</button>
+      <span class="attribution"><small>Illustration by</small>Conrado Mateu</span>
+    </div>
+    <button id="toggle-right" class="panel-toggle right" aria-controls="info-panel" aria-expanded="true" aria-label="Hide structure panel" title="Hide structure panel"><span class="panel-icon" aria-hidden="true"></span></button>
+  </header>
+
+  <main>
+    <nav id="chapters" class="chapters" aria-label="Presentation steps">
+      <button class="chapter" data-step="0" aria-current="step"><span class="chapter-number">01</span><span>The bacterium</span></button>
+      <button class="chapter" data-step="1"><span class="chapter-number">02</span><span>Inside the cell</span></button>
+      <p class="chapter-section">IPTG induction</p>
+      <button class="chapter" data-step="2"><span class="chapter-number">03</span><span>LacI represses</span></button>
+      <button class="chapter" data-step="3"><span class="chapter-number">04</span><span>IPTG binds</span></button>
+      <button class="chapter" data-step="4"><span class="chapter-number">05</span><span>Transcription</span></button>
+      <button class="chapter" data-step="5"><span class="chapter-number">06</span><span>Translation</span></button>
+      <button class="chapter" data-step="6"><span class="chapter-number">07</span><span>Protein produced</span></button>
+      <div id="induction-controls" hidden>
+        <progress id="induction-progress" max="1" value="0" aria-label="Current stage animation"></progress>
+        <div class="induction-navigation"><button id="induction-back" aria-label="Previous induction stage">← Back</button><button id="induction-next" aria-label="Next induction stage">Next →</button></div>
+        <p>Step through at your pace.<br>Ⅱ pauses · ↺ replays.<br>S toggles molecule labels.</p>
+      </div>
+    </nav>
+
+    <section class="stage" aria-label="Three-dimensional model of a bacterium">
+      <div id="viewport" tabindex="0" role="group" aria-label="Bacterium in 3D. Drag to rotate and scroll to zoom. Use the buttons to explore without a mouse.">
+        <div id="loading" role="status">Preparing the model…</div>
+        <div id="labels" aria-hidden="true"></div>
+      </div>
+      <span id="view-caption" class="sr-only" role="status">Exterior view</span>
+      <div class="view-tools" aria-label="View controls">
+        <button id="cut" aria-pressed="false">Cutaway</button>
+        <span class="tool-divider"></span>
+        <button id="zoom-out" aria-label="Zoom out">−</button>
+        <button id="zoom-in" aria-label="Zoom in">+</button>
+        <button id="reset" aria-label="Reset view">↺</button>
+        <span class="tool-divider"></span>
+        <button id="labels-toggle" aria-pressed="true" aria-keyshortcuts="S" title="Show or hide labels · S">Labels</button>
+        <span class="tool-divider" aria-hidden="true"></span>
+        <button id="motion" aria-pressed="true" aria-label="Pause motion" title="Pause motion · Space">Ⅱ</button>
+      </div>
+    </section>
+
+    <aside id="info-panel" class="info-panel" aria-label="Structure description">
+      <details id="explanation" class="explanation" open>
+        <summary><span lang="zh-Hans">说明</span><span class="summary-english">Explanation</span><span id="step-count">01 / 07</span></summary>
+        <div id="step-copy" aria-live="polite" aria-atomic="true">
+          <div lang="zh-Hans">
+            <h1 id="title">微小，却完整。</h1>
+            <p id="description" class="description">一个细菌就是一个细胞，却拥有维持生命所需的基本结构。让我们看看它的内部。</p>
+            <div class="takeaway"><span class="eyebrow">要点</span><p id="takeaway">它的 DNA 并不包裹在细胞核中。</p></div>
+          </div>
+          <details class="english-copy">
+            <summary>English</summary>
+            <h2 id="title-en">Small. But complete.</h2>
+            <p id="description-en">A bacterium packs the machinery of life into a single cell. Let’s look inside.</p>
+            <p id="takeaway-en">Its DNA is not enclosed in a nucleus.</p>
+          </details>
+        </div>
+      </details>
+      <div class="structure-heading"><h2>Structures <span lang="zh-Hans">结构</span></h2></div>
+      <div class="structures">
+        <button data-part="wall" class="structure"><span class="part-icon wall" aria-hidden="true"></span><span><strong>Cell wall</strong><small lang="zh-Hans">细胞壁</small></span></button>
+        <button data-part="membrane" class="structure"><span class="part-icon membrane" aria-hidden="true"></span><span><strong>Membrane</strong><small lang="zh-Hans">细胞膜</small></span></button>
+        <button data-part="dna" class="structure"><span class="part-icon dna" aria-hidden="true"></span><span><strong>Nucleoid</strong><small lang="zh-Hans">拟核</small></span></button>
+        <button data-part="plasmid" class="structure"><span class="part-icon plasmid" aria-hidden="true"></span><span><strong>Plasmid</strong><small lang="zh-Hans">质粒</small></span></button>
+        <button data-part="ribosomes" class="structure"><span class="part-icon ribosomes" aria-hidden="true"></span><span><strong>Ribosomes</strong><small lang="zh-Hans">核糖体</small></span></button>
+        <button data-part="flagellum" class="structure"><span class="part-icon flagellum" aria-hidden="true"></span><span><strong>Flagellum</strong><small lang="zh-Hans">鞭毛</small></span></button>
+      </div>
+      <div id="expression-parts" class="structures" aria-label="Expression machinery" hidden></div>
+      <label class="structure-picker" for="structure-select"><span>Structures / <span lang="zh-Hans">结构</span></span><select id="structure-select"><option value="">Choose / 请选择…</option><option value="wall">Cell wall · 细胞壁</option><option value="membrane">Membrane · 细胞膜</option><option value="dna">Nucleoid · 拟核</option><option value="plasmid">Plasmid · 质粒</option><option value="ribosomes">Ribosomes · 核糖体</option><option value="flagellum">Flagellum · 鞭毛</option><optgroup id="expression-options" label="IPTG expression" disabled></optgroup></select></label>
+      <p id="model-scope" class="model-note" lang="zh-Hans">教学示意模型，非按比例绘制。<br>简化的革兰氏阳性菌细胞包被。</p>
+    </aside>
+  </main>
+
+  <dialog id="sources">
+    <button id="sources-close" class="dialog-close" aria-label="Close">×</button>
+    <p class="eyebrow">ABOUT THIS REPRESENTATION</p><h2>A model for understanding.</h2>
+    <p>A generic rod-shaped bacterium with a simplified Gram-positive envelope: a peptidoglycan wall and a plasma membrane. It does not represent a specific species.</p>
+    <p>Colors, proportions, quantities and positions are chosen for clarity; they are not measurements. The cutaway removes part of the envelope while preserving the internal structures. The DNA and ribosomes are schematic shapes, not atomic models.</p>
+    <p>Internal motion is illustrative: it does not reproduce molecular diffusion, forces or real speeds. Pause it with the motion button or Space while the 3D view is focused. Motion starts paused if your system requests reduced motion.</p>
+    <p>The blue plasmid represents circular extrachromosomal DNA. The plasmid, flagellum and fimbriae are optional examples: not all bacteria have them.</p>
+    <h3>IPTG → LacI → mRNA → protein</h3>
+    <p>The five induction stages illustrate a direct, engineered <strong>tac/LacI</strong> expression system using bacterial RNA polymerase. LacI is assumed to be supplied by the host or vector. The generic cell is a spatial backdrop, not an anatomically accurate E. coli host. Other internal structures are hidden during this close-up.</p>
+    <p>IPTG binds LacI allosterically, reducing its affinity for operator DNA. Repression can be leaky. IPTG is not hydrolyzed by β-galactosidase. Transport, binding stoichiometry, DNA looping, tRNAs and translation factors are omitted; sizes and four-second animations are not measurements. Transcription and translation are separated for teaching but can overlap in bacteria. The final fold is illustrative, not a prediction of activity.</p>
+    <p><strong>pET/T7 is different:</strong> T7 RNA polymerase transcribes the target gene from a T7 promoter. In common DE3 hosts, the T7 polymerase gene is first expressed from chromosomal lacUV5 control. That extra stage is not part of this direct example.</p>
+    <p>During transcription, the plasmid remains circular while its two strands locally unwind and separate in a moving transcription bubble. DNA behind RNA polymerase rewinds. The opening is exaggerated for visibility; the translucent polymerase exposes the separated strands.</p>
+    <h3>Biological source</h3><p>OpenStax, <cite>Microbiology</cite>, §3.3, <a href="https://openstax.org/books/microbiology/pages/3-3-unique-characteristics-of-prokaryotic-cells" target="_blank" rel="noopener noreferrer">Unique Characteristics of Prokaryotic Cells ↗</a>. Original summary and geometry; no external illustrations.</p>
+    <p>Lewis et al. (1996), <a href="https://pubmed.ncbi.nlm.nih.gov/8638105/" target="_blank" rel="noopener noreferrer">LacI structures with DNA and inducer ↗</a> · Lewis (2005), <a href="https://doi.org/10.1016/j.crvi.2005.04.004" target="_blank" rel="noopener noreferrer">The lac repressor ↗</a>.</p>
+    <p>Rosano &amp; Ceccarelli (2014), <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4029002/" target="_blank" rel="noopener noreferrer">Recombinant protein expression in E. coli ↗</a> (promoters, T7 and folding limits). OpenStax §11.3, <a href="https://openstax.org/books/microbiology/pages/11-3-rna-transcription" target="_blank" rel="noopener noreferrer">Transcription and local DNA unwinding ↗</a>; §11.4, <a href="https://openstax.org/books/microbiology/pages/11-4-protein-synthesis-translation" target="_blank" rel="noopener noreferrer">Protein synthesis ↗</a>. <a href="reference/bacteria-3d-sources.md">Local claim-to-source index</a>.</p>
+    <p class="model-note">Three.js r186.1 · Library bundled locally. Works offline.</p>
+    <p>Controls: drag to rotate · scroll or +/− to zoom · ←/→ to change steps · ↺ to replay the current stage · F for fullscreen · Space to pause · S to toggle labels. Each induction stage holds its final state until you advance. Reduced motion shows the completed state immediately. Induction labels follow every molecule, including in fullscreen. In anatomy fullscreen views, click a structure to show its label.</p>
+  </dialog>
+  <noscript><p class="noscript">Enable JavaScript to explore the 3D model. The descriptions and biological source remain available on this page.</p></noscript>
+</body>
+</html>
