@@ -37,3 +37,20 @@ dialog{position:fixed;max-width:600px;width:calc(100% - 32px);max-height:min(86d
 .context-control { display:flex; align-items:center; gap:8px; padding:8px 0; font-size:12px; cursor:pointer; }
 .context-control input { accent-color:var(--mint); }
 .context-key { margin:0 0 12px; color:var(--muted); font-size:11px; line-height:1.5; }
+.case-study { padding:0 0 20px; }
+.case-study h3 { margin:0 0 10px;font-size:15px; }
+.case-study [role=group] { display:flex;gap:4px; }
+.case-study button { flex:1;min-height:40px;padding:6px;border:1px solid var(--line);background:transparent;font:11px var(--mono); }
+.case-study button[aria-pressed=true] { background:#29443f;border-color:var(--mint); }
+.case-study p { color:#d0dcd9;font-size:13px;line-height:1.6; }
+.case-study a,.case-study summary { color:var(--mint-bright);font-size:12px; }
+.case-study details { margin-top:14px; } .case-study summary { cursor:pointer; }
+
+/* The meeting app overlays captions at the top center of the shared window. */
+:root { --caption-height: clamp(104px, calc(11vh + 24px), 136px); --top-height: var(--caption-height); }
+.topbar { background: var(--bg); }
+.top-context { display: none; }
+@media (max-width: 760px) {
+  :root { --caption-height: 84px; --top-height: calc(var(--caption-height) + 48px); }
+  .topbar { padding-top: var(--caption-height); }
+}
