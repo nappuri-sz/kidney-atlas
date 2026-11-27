@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d22">
+  <title>Kidneys in Context · Advanced Therapies Atlas</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/three.js"></script>
+  <script defer src="patient-mesh.js"></script>
+  <script defer src="kidney-scene.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-button panel-trigger" id="nav-toggle" aria-label="Toggle navigation" title="Navigation"><span class="hamburger"></span></button>
+    <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true"><i></i><i></i></span><span>ATLAS <small>ADVANCED THERAPIES</small></span></a>
+    <div class="top-context"><span class="live-dot"></span> TEACHING MODEL <span class="context-divider">/</span> OPERATING ROOM</div>
+    <div class="top-actions"><span class="chapter-counter" id="chapter-counter">01 <i>/</i> 05</span><button class="icon-button mobile-panel-trigger" id="insight-toggle" aria-label="Open explanation" title="Explanation">≡</button><button class="icon-button" id="sources-open" aria-label="Sources and model scope" title="Sources and model scope">i</button></div>
+  </header>
+
+  <main id="overview">
+    <nav class="chapters" id="chapters" aria-label="Presentation chapters">
+      <p class="eyebrow nav-caption">CHAPTERS</p>
+      <button class="chapter active" data-step="0"><span>01</span><b>Clinical scenario</b><i></i></button>
+      <button class="chapter" data-step="1"><span>02</span><b>Xenotransplantation</b><i></i></button>
+      <button class="chapter" data-step="2"><span>03</span><b>Bioengineering</b><i></i></button>
+      <button class="chapter" data-step="3"><span>04</span><b>Compare approaches</b><i></i></button>
+      <button class="chapter" data-step="4"><span>05</span><b>What to validate next</b><i></i></button>
+      <div class="nav-bottom"><span class="nav-line"></span><span>CASE STUDY</span><small>Kidney · end-stage kidney disease</small></div>
+    </nav>
+
+    <section class="viewport-wrap" aria-label="Kidneys inside a patient in an operating room">
+      <div id="viewport" role="img" aria-label="Three-dimensional operating room scene showing the patient’s kidneys through a transparent anatomical overlay. Drag to rotate and scroll to zoom.">
+        <div id="loading" role="status">Loading the 3D operating room…</div>
+        <div id="labels" aria-hidden="true"></div>
+      </div>
+      <div class="scene-heading"><span class="eyebrow">KIDNEY TRANSPLANTATION</span><h1 id="hero-title">Kidney replacement<br><em>Two approaches</em></h1><p id="hero-deck">Which approach could expand the organ supply while providing safe, lasting kidney function?</p></div>
+      <div class="scene-status"><span class="pulse"></span><span id="scene-status-text">ANATOMY · PATIENT IN OPERATING ROOM</span></div>
+      <div class="view-tools" aria-label="3D controls">
+        <button class="anatomy-view-button" id="show-kidneys" title="Zoom in on both native kidneys">Kidneys</button><span></span><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button><span></span><button id="reset-view" aria-label="Reset view">↺</button><span></span><button id="pause-motion" aria-label="Pause animation" aria-pressed="false">Ⅱ</button>
+      </div>
+      <button class="fullscreen-button" id="fullscreen" aria-label="Fullscreen" title="Fullscreen">⛶</button>
+    </section>
+
+    <aside class="insight-panel" id="insight-panel" aria-label="Scientific explanation">
+      <div class="panel-topline"><span class="eyebrow" id="section-kicker">THE CLINICAL PROBLEM</span><span class="step-index" id="step-index">01 — 05</span></div>
+      <h2 id="panel-title">Waiting for a donor kidney</h2>
+      <p class="lead" id="panel-lead">For a person with end-stage kidney disease, a donor kidney can restore enough function to stop dialysis. Some patients face a long wait for a suitable organ.</p>
+      <div class="clinical-note" id="clinical-note"><span class="note-icon" aria-hidden="true">↗</span><p>The kidneys sit behind the abdominal cavity. The right kidney is usually slightly lower than the left, and both hila face inward toward the midline.</p></div>
+
+      <section id="xeno-case" class="case-study" hidden aria-labelledby="case-heading">
+        <h3 id="case-heading">One recipient’s clinical course</h3>
+        <div role="group" aria-label="Clinical timeline">
+          <button data-case-day="0" aria-pressed="true">Transplant</button>
+          <button data-case-day="8" aria-pressed="false">Day 8</button>
+          <button data-case-day="52" aria-pressed="false">Day 52</button>
+        </div>
+        <p id="case-outcome" aria-live="polite"></p>
+        <a href="https://www.nejm.org/doi/10.1056/NEJMoa2412747" target="_blank" rel="noopener noreferrer">Read the clinical case · NEJM, 2025 ↗</a>
+        <details><summary>Discuss the next trial</summary><p>For patients with few options for dialysis access, how many days alive and free of dialysis would justify the risks of rejection and intensive immunosuppression? Compare those outcomes with similar patients continuing dialysis, and track serious infections and hospital stays.</p></details>
+      </section>
+      <div class="concept-switch" aria-label="Treatment approaches">
+        <button class="concept-tab selected" data-concept="xeno" aria-pressed="true"><span class="tab-mark pig-mark"></span><span><small>APPROACH A</small><b>Xenotransplantation</b></span><i>↗</i></button>
+        <button class="concept-tab" data-concept="bio" aria-pressed="false"><span class="tab-mark cell-mark"></span><span><small>APPROACH B</small><b>Bioengineering</b></span><i>↗</i></button>
+      </div>
+
+      <div class="concept-copy" id="concept-copy">
+        <div class="concept-heading"><span class="concept-label">XENOTRANSPLANTATION</span><span class="concept-state">GENE-EDITED PIG KIDNEY</span></div>
+        <p id="concept-description">Uses a fully formed pig kidney. Genetic changes aim to reduce immune recognition and address incompatibilities between pig and human tissues.</p>
+        <div class="tradeoffs">
+          <section><h3><span class="plus">+</span> ADVANTAGES</h3><ul id="advantages"></ul></section>
+          <section><h3><span class="minus">−</span> LIMITATIONS</h3><ul id="limitations"></ul></section>
+        </div>
+      </div>
+
+      <div class="anatomy-picker">
+        <div class="picker-heading"><span>EXPLORE ANATOMY</span></div>
+        <label class="context-control"><input type="checkbox" id="context-organs" checked> Show surrounding organs</label>
+        <p class="context-key">Gray outlines show the liver, adrenal glands, stomach, spleen, pancreas, duodenum, colon, and small intestine.</p>
+        <div class="anatomy-list">
+          <button data-part="right"><i class="anatomy-icon kidney-icon"></i><span>Right kidney<small>Native anatomy</small></span><b>↗</b></button>
+          <button data-part="left"><i class="anatomy-icon kidney-icon"></i><span>Left kidney<small>Native anatomy</small></span><b>↗</b></button>
+          <button data-part="kidney"><i class="anatomy-icon kidney-icon"></i><span>Renal tissue<small>Filtration and regulation</small></span><b>↗</b></button>
+          <button data-part="artery"><i class="anatomy-icon artery-icon"></i><span>Renal artery<small>Blood supply</small></span><b>↗</b></button>
+          <button data-part="vein"><i class="anatomy-icon vein-icon"></i><span>Renal vein<small>Blood drainage</small></span><b>↗</b></button>
+          <button data-part="ureter"><i class="anatomy-icon ureter-icon"></i><span>Ureter<small>Urine drainage</small></span><b>↗</b></button>
+        </div>
+      </div>
+
+      <div class="source-strip"><span>EVIDENCE</span><button id="references-open">Read selected studies <b>↗</b></button></div>
+    </aside>
+
+    <div class="bottom-hint"><kbd>←</kbd><kbd>→</kbd><span>Change chapters</span><i></i><span>Drag to rotate</span></div>
+  </main>
+
+  <dialog id="sources-dialog">
+    <button class="dialog-close" id="sources-close" aria-label="Close">×</button>
+    <p class="eyebrow">SOURCES AND MODEL SCOPE</p>
+    <h2>Anatomy and evidence</h2>
+    <p>A transparent overlay reveals both kidneys in their anatomical positions. The right kidney illustrates both treatment approaches.</p>
+    <p>Clinical evidence for kidney xenotransplantation is still limited to early studies. Case reports and preclinical models leave long-term safety and function uncertain. The bioengineering overlay illustrates a research goal. Organoids and ex vivo perfusion studies demonstrate narrower advances in tissue engineering.</p>
+    <h3>Selected references</h3>
+    <ul class="reference-list">
+      <li><a href="https://mapkmc.manipal.edu/specimen/exc003/" target="_blank" rel="noopener noreferrer">Visceral relations of the kidneys</a><small>Museum of Anatomy and Pathology · Manipal</small></li>
+      <li><a href="https://training.seer.cancer.gov/anatomy/urinary/components/kidney.html" target="_blank" rel="noopener noreferrer">Kidney anatomy</a><small>National Cancer Institute · SEER Training</small></li>
+      <li><a href="https://www.ncbi.nlm.nih.gov/books/NBK567755/" target="_blank" rel="noopener noreferrer">Kidney transplantation and graft placement</a><small>StatPearls · NCBI Bookshelf</small></li>
+      <li><a href="https://www.nejm.org/doi/10.1056/NEJMoa2412747" target="_blank" rel="noopener noreferrer">Xenotransplantation of a Porcine Kidney for End-Stage Kidney Disease</a><small>New England Journal of Medicine · 2025</small></li>
+      <li><a href="https://www.nature.com/articles/s41467-024-47679-6" target="_blank" rel="noopener noreferrer">Consistent survival in consecutive cases of life-supporting porcine kidney xenotransplantation using 10GE source pigs</a><small>Nature Communications · 2024</small></li>
+      <li><a href="https://www.nature.com/articles/s41551-025-01542-1" target="_blank" rel="noopener noreferrer">Systematic production of human kidney organoids for transplantation in porcine kidneys during ex vivo machine perfusion</a><small>Nature Biomedical Engineering · 2025</small></li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3650107/" target="_blank" rel="noopener noreferrer">Regeneration and Experimental Orthotopic Transplantation of a Bioengineered Kidney</a><small>Nature Medicine · 2013</small></li>
+    </ul>
+    <p class="source-footer">Read the original studies for their full methods and results. The 3D model runs locally with Three.js.</p>
+  </dialog>
+  <noscript><p class="noscript">Enable JavaScript to explore the 3D model.</p></noscript>
+</body>
+</html>
