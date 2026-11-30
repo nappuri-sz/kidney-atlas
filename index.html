@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101d22">
+  <script>if (location.hash === "#debate") location.replace("debate.html");</script>
   <title>Kidneys in Context · Advanced Therapies Atlas</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="vendor/three.js"></script>
@@ -15,17 +16,19 @@
     <button class="icon-button panel-trigger" id="nav-toggle" aria-label="Toggle navigation" title="Navigation"><span class="hamburger"></span></button>
     <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true"><i></i><i></i></span><span>ATLAS <small>ADVANCED THERAPIES</small></span></a>
     <div class="top-context"><span class="live-dot"></span> TEACHING MODEL <span class="context-divider">/</span> OPERATING ROOM</div>
-    <div class="top-actions"><span class="chapter-counter" id="chapter-counter">01 <i>/</i> 05</span><button class="icon-button mobile-panel-trigger" id="insight-toggle" aria-label="Open explanation" title="Explanation">≡</button><button class="icon-button" id="sources-open" aria-label="Sources and model scope" title="Sources and model scope">i</button></div>
+    <div class="top-actions"><a href="debate.html" class="debate-entry">Debate ↗</a><span class="chapter-counter" id="chapter-counter">01 <i>/</i> 07</span><button class="icon-button mobile-panel-trigger" id="insight-toggle" aria-label="Open explanation" title="Explanation">≡</button><button class="icon-button" id="sources-open" aria-label="Sources and model scope" title="Sources and model scope">i</button></div>
   </header>
 
   <main id="overview">
     <nav class="chapters" id="chapters" aria-label="Presentation chapters">
       <p class="eyebrow nav-caption">CHAPTERS</p>
-      <button class="chapter active" data-step="0"><span>01</span><b>Clinical scenario</b><i></i></button>
-      <button class="chapter" data-step="1"><span>02</span><b>Xenotransplantation</b><i></i></button>
-      <button class="chapter" data-step="2"><span>03</span><b>Bioengineering</b><i></i></button>
-      <button class="chapter" data-step="3"><span>04</span><b>Compare approaches</b><i></i></button>
-      <button class="chapter" data-step="4"><span>05</span><b>What to validate next</b><i></i></button>
+      <button class="chapter active" data-step="0"><span>01</span><b>Donor organ shortage</b><i></i></button>
+      <button class="chapter" data-step="1"><span>02</span><b>Historical milestones</b><i></i></button>
+      <button class="chapter" data-step="2"><span>03</span><b>Clinical scenario</b><i></i></button>
+      <button class="chapter" data-step="3"><span>04</span><b>Xenotransplantation</b><i></i></button>
+      <button class="chapter" data-step="4"><span>05</span><b>Bioengineering</b><i></i></button>
+      <button class="chapter" data-step="5"><span>06</span><b>Compare approaches</b><i></i></button>
+      <button class="chapter" data-step="6"><span>07</span><b>What to validate next</b><i></i></button>
       <div class="nav-bottom"><span class="nav-line"></span><span>CASE STUDY</span><small>Kidney · end-stage kidney disease</small></div>
     </nav>
 
@@ -34,8 +37,115 @@
         <div id="loading" role="status">Loading the 3D operating room…</div>
         <div id="labels" aria-hidden="true"></div>
       </div>
-      <div class="scene-heading"><span class="eyebrow">KIDNEY TRANSPLANTATION</span><h1 id="hero-title">Kidney replacement<br><em>Two approaches</em></h1><p id="hero-deck">Which approach could expand the organ supply while providing safe, lasting kidney function?</p></div>
-      <div class="scene-status"><span class="pulse"></span><span id="scene-status-text">ANATOMY · PATIENT IN OPERATING ROOM</span></div>
+      <svg id="shortage-art" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="art-wash" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#faf8fd"/><stop offset="1" stop-color="#f0ebf7"/></linearGradient>
+          <linearGradient id="body-fill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9e5f0"/><stop offset=".48" stop-color="#d7d0e4"/><stop offset="1" stop-color="#c5bad9"/></linearGradient>
+          <linearGradient id="kidney-fill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9a7a5"/><stop offset=".48" stop-color="#c97983"/><stop offset="1" stop-color="#9c5870"/></linearGradient>
+          <linearGradient id="globe-fill" x1=".18" y1="0" x2=".8" y2="1"><stop stop-color="#f7f3fb"/><stop offset=".55" stop-color="#d6c9e7"/><stop offset="1" stop-color="#a895c3"/></linearGradient>
+          <linearGradient id="bar-fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#947db8"/><stop offset="1" stop-color="#c9bddc"/></linearGradient>
+          <radialGradient id="ambient"><stop stop-color="#cfc1e5" stop-opacity=".48"/><stop offset="1" stop-color="#dcd3ed" stop-opacity="0"/></radialGradient>
+          <pattern id="floor-grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#846eae" stroke-opacity=".12" stroke-width="1"/></pattern>
+          <filter id="soft-shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="16"/></filter>
+          <filter id="small-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <rect width="1400" height="900" fill="url(#art-wash)"/>
+        <ellipse cx="700" cy="570" rx="570" ry="420" fill="url(#ambient)"/>
+        <path d="M0 310H1400M0 430H1400M0 550H1400M0 670H1400M0 790H1400" stroke="#8a74b2" stroke-opacity=".10"/>
+        <path d="M700 255L-120 900M700 255L100 900M700 255L360 900M700 255L700 900M700 255L1040 900M700 255L1300 900M700 255L1520 900" stroke="#8a74b2" stroke-opacity=".11"/>
+        <path d="M0 330H1400V900H0Z" fill="url(#floor-grid)" opacity=".52"/>
+        <g class="art-stage art-stage--evaluation" data-art-stage="0">
+          <g class="journey-step journey-step--one">
+            <text class="journey-index" x="202" y="350">01</text>
+            <text class="journey-title" x="242" y="350">ADVANCED KIDNEY DISEASE</text>
+            <image class="journey-patient journey-patient--disease" href="assets/bioicons/patient.svg" x="252" y="398" width="72" height="218" preserveAspectRatio="xMidYMid meet"/>
+            <circle class="kidney-icon-ring" cx="379" cy="498" r="42" fill="none" stroke="#bb8797" stroke-width="1.4"/>
+            <image class="journey-kidney" href="assets/bioicons/kidney-2.svg" x="351" y="457" width="56" height="81" preserveAspectRatio="xMidYMid meet"/>
+            <path class="kidney-leader" d="M324 516H348" fill="none" stroke="#8d78af" stroke-width="1.5" stroke-dasharray="3 5"/>
+            <text class="journey-copy" x="208" y="654">The patient has advanced kidney disease.</text>
+            <text class="journey-copy journey-copy--muted" x="208" y="677">Other treatment no longer controls it well.</text>
+          </g>
+          <path class="journey-connector" d="M446 510H527"/>
+          <path class="journey-arrow" d="m517 502 10 8-10 8"/>
+          <g class="journey-step journey-step--two">
+            <text class="journey-index" x="553" y="350">02</text>
+            <text class="journey-title" x="593" y="350">TRANSPLANT CENTER REVIEW</text>
+            <image class="consultation-icon" href="assets/bioicons/Examination_Woman.svg" x="567" y="379" width="194" height="194" preserveAspectRatio="xMidYMid meet"/>
+            <circle cx="795" cy="484" r="34" fill="#fff" stroke="#d8cfe7" stroke-width="1.5"/>
+            <image class="immunosuppression-icon" href="assets/bioicons/pill_purple.svg" x="770" y="477" width="50" height="20" transform="rotate(-34 795 487)" preserveAspectRatio="xMidYMid meet"/>
+            <text class="journey-copy" x="546" y="654">The team assesses suitability and surgical fitness.</text>
+            <text class="journey-copy journey-copy--muted" x="546" y="677">It also considers long-term immunosuppression.</text>
+          </g>
+          <path class="journey-connector" d="M867 510H946"/>
+          <path class="journey-arrow" d="m936 502 10 8-10 8"/>
+          <g class="journey-step journey-step--three">
+            <text class="journey-index" x="971" y="350">03</text>
+            <text class="journey-title" x="1011" y="350">REGISTERED TO WAIT</text>
+            <image class="journey-patient journey-patient--listed" href="assets/bioicons/patient.svg" x="982" y="398" width="69" height="210" preserveAspectRatio="xMidYMid meet"/>
+            <image class="waitlist-document" href="assets/bioicons/Document.svg" x="1080" y="431" width="81" height="89" preserveAspectRatio="xMidYMid meet"/>
+            <g class="waitlist-check"><circle cx="1157" cy="510" r="13" fill="#76998e" stroke="#fff" stroke-width="3"/><path d="m1151 510 4 4 8-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+            <path d="M1052 486H1072" fill="none" stroke="#8d78af" stroke-width="1.5" stroke-dasharray="3 5"/>
+            <text class="journey-copy" x="966" y="654">If the patient meets the criteria,</text>
+            <text class="journey-copy journey-copy--muted" x="966" y="677">the center adds them to the waiting list.</text>
+          </g>
+          <path class="journey-progress" d="M225 734H1175"/>
+          <circle class="journey-progress-dot" cx="225" cy="734" r="5"/>
+        </g>
+        <g class="art-stage art-stage--global" data-art-stage="1">
+          <ellipse cx="700" cy="719" rx="304" ry="35" fill="#55466c" opacity=".12" filter="url(#soft-shadow)"/>
+          <circle cx="700" cy="515" r="224" fill="none" stroke="#ad9ac9" stroke-opacity=".22" stroke-width="1.4"/>
+          <circle cx="700" cy="515" r="254" fill="none" stroke="#ad9ac9" stroke-opacity=".14" stroke-width="1" stroke-dasharray="3 10"/>
+          <image class="global-network" href="assets/bioicons/Network.svg" x="346" y="421" width="263" height="193" opacity=".28" preserveAspectRatio="xMidYMid meet"/>
+          <image class="global-earth" href="assets/bioicons/earth.svg" x="570" y="385" width="260" height="260" preserveAspectRatio="xMidYMid meet"/>
+          <ellipse class="orbit-line" cx="700" cy="515" rx="320" ry="105" transform="rotate(-18 700 515)" fill="none" stroke="#8b75ae" stroke-opacity=".52" stroke-width="2"/>
+          <g class="orbit-marker"><animateMotion dur="18s" repeatCount="indefinite" path="M380 515A320 105 -18 1 1 1020 515A320 105 -18 1 1 380 515"/><circle r="22" fill="#fff" stroke="#cfc3df" stroke-width="2"/><image href="assets/bioicons/kidney-2.svg" x="-10" y="-15" width="20" height="30" preserveAspectRatio="xMidYMid meet"/></g>
+          <g transform="translate(1000 519)"><circle r="71" fill="#fff" fill-opacity=".93" stroke="#ded6ea" stroke-width="2"/><circle r="49" fill="none" stroke="#e7e0ef" stroke-width="10"/><circle class="need-ring" r="49" fill="none" stroke="#78609e" stroke-width="10" stroke-linecap="round" stroke-dasharray="31 308" transform="rotate(-90)"/><text text-anchor="middle" y="-2" fill="#392b50" font-family="ui-sans-serif,system-ui" font-size="24" font-weight="650">≤10%</text><text text-anchor="middle" y="20" fill="#766a87" font-family="ui-monospace,monospace" font-size="9" letter-spacing="1">OF NEED MET</text></g>
+          <g class="stage-explainer stage-explainer--global">
+            <text class="stage-note-title" x="82" y="612">A WIDENING GAP</text>
+            <text class="stage-note-copy" x="82" y="637">2023: 172,397 transplants</text>
+            <text class="stage-note-copy" x="82" y="656">across 93 countries;</text>
+            <text class="stage-note-copy" x="82" y="675">111,135 were kidneys.</text>
+            <text class="stage-note-copy" x="82" y="702">WHO (2022): at most 10%</text>
+            <text class="stage-note-copy" x="82" y="721">of estimated need was met.</text>
+          </g>
+          <g class="annotation" fill="#635472" font-family="ui-monospace,monospace" font-size="13" letter-spacing="1.7"><text x="391" y="768">GLOBAL TRANSPLANT NETWORK</text><text x="878" y="650">SUPPLY</text></g>
+          <path d="M445 747H956" stroke="#9d8ab9" stroke-opacity=".48" stroke-width="1"/>
+        </g>
+        <g class="art-stage art-stage--china" data-art-stage="2">
+          <ellipse cx="700" cy="735" rx="360" ry="31" fill="#55466c" opacity=".10" filter="url(#soft-shadow)"/>
+          <g class="china-region">
+            <image class="china-outline" href="assets/maps/china-outline.svg" x="375" y="350" width="340" height="255" preserveAspectRatio="xMidYMid meet"/>
+            <circle class="china-region-pulse" cx="607" cy="470" r="13" fill="none" stroke="#bb7a8a" stroke-width="2"/>
+            <circle cx="607" cy="470" r="5.5" fill="#bb7a8a" stroke="#fff" stroke-width="2"/>
+            <path d="M607 490 607 579 704 579" fill="none" stroke="#a18eb9" stroke-width="1.4" stroke-dasharray="4 6"/>
+            <text x="710" y="584" fill="#6b5d7c" font-family="ui-monospace,monospace" font-size="12" letter-spacing="1.5">CHINA</text>
+          </g>
+          <g transform="translate(900 320)"><text x="0" y="0" fill="#6f6182" font-family="ui-monospace,monospace" font-size="13" letter-spacing="2">DECEASED DONORS</text><path d="M0 423H320" stroke="#b9accd" stroke-width="1.5"/><path d="M20 423V303H80V423Z" fill="url(#bar-fill)"/><path d="M126 423V149H186V423Z" fill="url(#bar-fill)"/><path d="M232 423V130H292V423Z" fill="url(#bar-fill)"/><path d="M50 303 156 149 262 130" fill="none" stroke="#8f79b2" stroke-width="2" stroke-dasharray="4 6"/><circle cx="50" cy="303" r="6" fill="#fff" stroke="#8f79b2" stroke-width="3"/><circle cx="156" cy="149" r="6" fill="#fff" stroke="#8f79b2" stroke-width="3"/><circle cx="262" cy="130" r="6" fill="#fff" stroke="#8f79b2" stroke-width="3"/><text x="50" y="283" text-anchor="middle" fill="#433454" font-family="ui-sans-serif,system-ui" font-size="18" font-weight="650">2,766</text><text x="156" y="129" text-anchor="middle" fill="#433454" font-family="ui-sans-serif,system-ui" font-size="18" font-weight="650">6,302</text><text x="262" y="110" text-anchor="middle" fill="#433454" font-family="ui-sans-serif,system-ui" font-size="18" font-weight="650">6,744</text><text x="50" y="451" text-anchor="middle" fill="#796d88" font-family="ui-monospace,monospace" font-size="11">2015</text><text x="156" y="451" text-anchor="middle" fill="#796d88" font-family="ui-monospace,monospace" font-size="11">2018</text><text x="262" y="451" text-anchor="middle" fill="#796d88" font-family="ui-monospace,monospace" font-size="11">2024</text></g>
+          <g class="stage-explainer stage-explainer--china" text-anchor="middle">
+            <text class="stage-note-title" x="545" y="646">REPORTED DECEASED DONORS ROSE</text>
+            <text class="stage-note-copy" x="545" y="671">2,766 in 2015 → 6,744 in 2024</text>
+            <text class="stage-note-copy" x="545" y="695">Donor counts are people, not transplants.</text>
+          </g>
+          <g class="annotation" fill="#635472" font-family="ui-monospace,monospace" font-size="13" letter-spacing="1.7"><text x="400" y="727">CHINA · DONATION AFTER DEATH</text></g>
+        </g>
+        <g fill="#705b8e" font-family="ui-monospace,monospace" font-size="12" letter-spacing="2"><text x="74" y="835">ADVANCED THERAPIES</text><text x="1325" y="835" text-anchor="end">KIDNEY TRANSPLANTATION</text></g>
+      </svg>
+      <div class="scene-heading"><span class="eyebrow">KIDNEY TRANSPLANTATION</span><h1 id="hero-title">The donor organ shortage</h1><p id="hero-deck">What would make a new source of kidneys safe enough for patients waiting for a transplant?</p></div>
+      <section class="history-timeline" id="history-timeline" hidden aria-label="Historical advances in kidney xenotransplantation" tabindex="0">
+        <p class="history-instruction">SELECT A MILESTONE TO EXPLORE THE EVIDENCE <span>2002 — 2026</span></p>
+        <ol>
+          <li class="history-event"><span class="history-year">2002–03</span><details><summary><span class="history-event-art"><img src="assets/bioicons/dna.svg" alt="DNA: donor gene engineering" width="64" height="76"></span><span class="history-event-copy"><span class="history-kind">DONOR ENGINEERING</span><strong>Remove a major immune trigger</strong><span class="history-subtitle">Targeting α-Gal</span></span></summary><div class="history-detail"><p>Gene targeting and cloning produced pigs with disruption of GGTA1, followed by pigs lacking detectable α-Gal. This addressed a major target of pre-existing human antibodies.</p><p class="history-limit"><b>What remained unresolved</b> Removing one antigen did not eliminate other immune targets or the need for immunosuppression.</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3154759/" target="_blank" rel="noopener noreferrer">Phelps et al. · Science, 2003 ↗</a></div></details></li>
+          <li class="history-event"><span class="history-year">2013</span><details><summary><span class="history-event-art"><img src="assets/bioicons/scaffold.svg" alt="Porous scaffold: kidney tissue bioengineering" width="64" height="76"></span><span class="history-event-copy"><span class="history-kind">BIOENGINEERING</span><strong>Rebuild on a kidney scaffold</strong><span class="history-subtitle">An alternative route takes shape</span></span></summary><div class="history-detail"><p>Decellularized rat kidneys were repopulated with endothelial and epithelial cells. Engineered grafts produced urine after experimental transplantation.</p><p class="history-limit"><b>What remained unresolved</b> This was a rat proof of concept with limited function, not a human replacement kidney.</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3650107/" target="_blank" rel="noopener noreferrer">Song et al. · Nature Medicine, 2013 ↗</a></div></details></li>
+          <li class="history-event"><span class="history-year">2017</span><details><summary><span class="history-event-art"><img src="assets/bioicons/virus.svg" alt="Virus symbol: endogenous retrovirus inactivation" width="64" height="76"></span><span class="history-event-copy"><span class="history-kind">DONOR ENGINEERING</span><strong>Inactivate endogenous retroviruses</strong><span class="history-subtitle">Genome editing meets biosafety</span></span></summary><div class="history-detail"><p>CRISPR–Cas9 inactivated porcine endogenous retroviruses in donor cells; cloning then produced living pigs carrying these changes.</p><p class="history-limit"><b>What remained unresolved</b> PERV inactivation addresses one infectious risk. It does not remove all pathogens or solve rejection.</p><a href="https://doi.org/10.1126/science.aan4187" target="_blank" rel="noopener noreferrer">Niu et al. · Science, 2017 ↗</a></div></details></li>
+          <li class="history-event"><span class="history-year">2021</span><details><summary><span class="history-event-art"><img src="assets/bioicons/kidney-1.svg" alt="Kidney: first human decedent studies" width="64" height="76"></span><span class="history-event-copy"><span class="history-kind">HUMAN DECEDENT MODEL</span><strong>Pig kidneys meet human circulation</strong><span class="history-subtitle">Testing the immediate human response</span></span></summary><div class="history-detail"><p>Two kidney procedures in September and November 2021 showed urine production without hyperacute rejection over 54-hour studies in brain-dead recipients.</p><p class="history-limit"><b>What remained unresolved</b> Short observation could not establish long-term graft survival. These were research procedures after death by neurological criteria.</p><a href="https://doi.org/10.1056/NEJMoa2120238" target="_blank" rel="noopener noreferrer">Montgomery et al. · NEJM, published 2022 ↗</a></div></details></li>
+          <li class="history-event"><span class="history-year">2023</span><details><summary><span class="history-event-art"><img src="assets/bioicons/monkey.svg" alt="Primate: preclinical kidney transplantation" width="64" height="76"></span><span class="history-event-copy"><span class="history-kind">NONHUMAN PRIMATES</span><strong>Longer kidney graft survival</strong><span class="history-subtitle">Combine edits with immune control</span></span></summary><div class="history-detail"><p>A donor-engineering study reported kidney graft survival up to 758 days in macaques. Human protective transgenes improved median survival to 176 days versus 24 days with glycan knockouts alone.</p><p class="history-limit"><b>What remained unresolved</b> The longest-surviving graft was an outlier, not a prediction for every recipient. These were animal experiments.</p><a href="https://doi.org/10.1038/s41586-023-06594-4" target="_blank" rel="noopener noreferrer">Anand et al. · Nature, 2023 ↗</a></div></details></li>
+          <li class="history-event"><span class="history-year">2024</span><details><summary><span class="history-event-art"><img src="assets/bioicons/kidney-2.svg" alt="Kidney: transplantation in a living recipient" width="64" height="76"></span><span class="history-event-copy"><span class="history-kind">LIVING HUMAN · SINGLE CASE</span><strong>A gene-edited kidney in a living patient</strong><span class="history-subtitle">From primate evidence to clinical care</span></span></summary><div class="history-detail"><p>In March 2024, a living recipient received a pig kidney with 69 genomic edits. The kidney functioned; an early cellular rejection episode was treated.</p><p class="history-limit"><b>What remained unresolved</b> The recipient died on day 52; the report attributed death to cardiac disease, not xenograft rejection. Long-term efficacy remained unknown.</p><a href="https://doi.org/10.1056/NEJMoa2412747" target="_blank" rel="noopener noreferrer">Kawai et al. · NEJM, published 2025 ↗</a></div></details></li>
+          <li class="history-event"><span class="history-year">2025</span><details><summary><span class="history-event-art"><img src="assets/bioicons/Document.svg" alt="Study document: formal clinical trial" width="64" height="76"></span><span class="history-event-copy"><span class="history-kind">CLINICAL TRIAL</span><strong>EXPAND enters the clinic</strong><span class="history-subtitle">Move toward systematic evaluation</span></span></summary><div class="history-detail"><p>The first transplant in the EXPAND trial was announced on 3 November 2025. The study evaluates safety and efficacy of the ten-gene-edited UKidney in end-stage renal disease.</p><p class="history-limit"><b>What remained unresolved</b> Starting a trial is not regulatory approval for routine treatment. Consult the live record for eligibility and status.</p><a href="https://clinicaltrials.gov/study/NCT06878560" target="_blank" rel="noopener noreferrer">EXPAND · ClinicalTrials.gov, NCT06878560 ↗</a></div></details></li>
+          <li class="history-event"><span class="history-year">2026</span><details><summary><span class="history-event-art"><img src="assets/bioicons/patient.svg" alt="Patient: dialysis independence and subsequent transplantation" width="64" height="76"></span><span class="history-event-copy"><span class="history-kind">LIVING HUMAN · CASE REPORT</span><strong>271 days without dialysis</strong><span class="history-subtitle">A bridge to a human donor kidney</span></span></summary><div class="history-detail"><p>A September 2026 report described 271 days of dialysis independence after a January 2025 pig-kidney transplant, followed by graft removal and a later human kidney transplant.</p><p class="history-limit"><b>What remained unresolved</b> Microvascular injury remained a barrier. This single clinical course cannot establish a general success rate.</p><a href="https://doi.org/10.1016/S0140-6736(26)01295-X" target="_blank" rel="noopener noreferrer">Riella et al. · The Lancet, 2026 ↗</a></div></details></li>
+        </ol>
+        <p class="history-footnote">Selected kidney and enabling-technology milestones, not an exhaustive history. Dates refer to the event or study year; later publications are identified. Evidence reviewed through 30 November 2026.</p>
+      </section>
+      <div class="scene-status"><span class="pulse"></span><span id="scene-status-text">CONTEXT · DONOR ORGAN SHORTAGE</span></div>
       <div class="view-tools" aria-label="3D controls">
         <button class="anatomy-view-button" id="show-kidneys" title="Zoom in on both native kidneys">Kidneys</button><span></span><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button><span></span><button id="reset-view" aria-label="Reset view">↺</button><span></span><button id="pause-motion" aria-label="Pause animation" aria-pressed="false">Ⅱ</button>
       </div>
@@ -43,11 +153,38 @@
     </section>
 
     <aside class="insight-panel" id="insight-panel" aria-label="Scientific explanation">
-      <div class="panel-topline"><span class="eyebrow" id="section-kicker">THE CLINICAL PROBLEM</span><span class="step-index" id="step-index">01 — 05</span></div>
-      <h2 id="panel-title">Waiting for a donor kidney</h2>
-      <p class="lead" id="panel-lead">For a person with end-stage kidney disease, a donor kidney can restore enough function to stop dialysis. Some patients face a long wait for a suitable organ.</p>
-      <div class="clinical-note" id="clinical-note"><span class="note-icon" aria-hidden="true">↗</span><p>The kidneys sit behind the abdominal cavity. The right kidney is usually slightly lower than the left, and both hila face inward toward the midline.</p></div>
+      <div class="panel-topline"><span class="eyebrow" id="section-kicker">DEBATE CONTEXT</span><span class="step-index" id="step-index">01 — 07</span></div>
+      <h2 id="panel-title">Why look beyond human donors?</h2>
+      <p class="lead" id="panel-lead">More people need a kidney transplant than there are suitable donor kidneys. Some patients spend years on dialysis while they wait. A pig kidney could expand the supply, but availability is only the first hurdle.</p>
+      <div class="clinical-note" id="clinical-note"><span class="note-icon" aria-hidden="true">↗</span><p>Dialysis does not automatically mean someone is eligible for a transplant. A transplant team evaluates whether surgery and long-term treatment are appropriate, then lists eligible candidates for matching.</p></div>
 
+      <section class="shortage-visual" id="shortage-visual" aria-label="Animated context: patient evaluation, worldwide transplant gap, and organ donation in China">
+        <div class="shortage-stage"><div class="stage-caption" id="stage-caption">A transplant begins with evaluation</div></div>
+        <div class="stage-stats" id="stage-stats" aria-live="polite"></div>
+        <div class="stage-controls" aria-label="Animation chapters"><button type="button" data-viz-stage="0" aria-label="Patient evaluation" aria-pressed="true"></button><button type="button" data-viz-stage="1" aria-label="Global organ availability" aria-pressed="false"></button><button type="button" data-viz-stage="2" aria-label="China donation statistics" aria-pressed="false"></button><button type="button" id="viz-pause" aria-label="Pause animation">Ⅱ</button></div>
+        <p class="stage-source">Donation cases, organs donated, and transplant procedures are different measures. Global reporting is incomplete across countries.</p>
+        <div class="stage-links"><a href="https://www.who.int/news/item/30-05-2024-seventy-seventh-world-health-assembly---daily-update--30-may-2024" target="_blank" rel="noopener noreferrer">WHO</a><a href="https://organdonationdata.org/2023/article" target="_blank" rel="noopener noreferrer">Global 2023</a><a href="https://en.cma.org.cn/attach/0/1641321f95524992974c11f71da149b9.pdf" target="_blank" rel="noopener noreferrer">China 2015–18</a><a href="https://data-api.ifrc.org/documents/CN/Annual%20Report_China_2024-2024.pdf" target="_blank" rel="noopener noreferrer">China 2024</a></div>
+      </section>
+
+      <section class="history-guide" id="history-guide" hidden aria-label="How to read the historical evidence">
+        <h3>Three advances had to converge</h3>
+        <article><span>01 / THE DONOR</span><h4>Reduce incompatibility</h4><p>Remove immune targets, add protective human genes, and screen for pathogens.</p></article>
+        <article><span>02 / THE PROCEDURE</span><h4>Preserve a working organ</h4><p>Improve perfusion, surgical implantation, and control of coagulation and organ growth.</p></article>
+        <article><span>03 / THE RECIPIENT</span><h4>Control the response</h4><p>Refine immunosuppression and monitor rejection, infection, and sustained function.</p></article>
+        <p class="history-guide-note">Evidence is not interchangeable: a preclinical survival record, a decedent experiment, a living case report, and a clinical trial answer different questions.</p>
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13433974/" target="_blank" rel="noopener noreferrer">Read the IXA consensus · 2026 ↗</a>
+        <p class="history-art-credit">Kidney, DNA and primate illustrations: <a href="https://smart.servier.com/" target="_blank" rel="noopener noreferrer">Servier Medical Art</a>, via <a href="https://bioicons.com/?query=kidney" target="_blank" rel="noopener noreferrer">Bioicons</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>. Original SVGs, resized for display. Scaffold, virus and patient: Marcel Tisch; document: OpenClipart, via Bioicons (<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>). Icons identify topics; they do not reproduce study results.</p>
+      </section>
+      <section class="xeno-process" id="xeno-process" hidden aria-labelledby="xeno-process-title">
+        <div class="xeno-process-heading"><h3 id="xeno-process-title">How the process works</h3><span>01 — 05</span></div>
+        <ol>
+          <li><span class="xeno-process-number">01</span><div><h4>Prepare the donor animal</h4><p>Genes are edited to remove major immune targets and add human compatibility genes. Some programs also inactivate porcine endogenous retroviruses (PERVs). Donors are bred in high-biosecurity facilities.</p></div><svg class="xeno-process-art xeno-process-art--donor" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="dna-strand dna-strand--mint" d="M12 5C37 12 11 36 36 43"/><path class="dna-strand dna-strand--rose" d="M36 5C11 12 37 36 12 43"/><path class="dna-rung" d="M17 9h14M13 16h18M15 24h18M17 32h14M22 39h9"/><circle class="edit-spark" cx="24" cy="24" r="4"/></svg></li>
+          <li><span class="xeno-process-number">02</span><div><h4>Select the recipient</h4><p>The team reviews other treatment options, overall health, and antibodies against the donor. The patient gives specific consent, and the transplant needs authorization within an experimental program.</p></div><svg class="xeno-process-art xeno-process-art--recipient" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="recipient-head" cx="15" cy="13" r="5"/><path class="recipient-body" d="M6 35v-5c0-6 4-10 9-10s9 4 9 10v5M15 21v14"/><path class="antibody-mark" d="M34 9v11m0-7-6-6m6 6 6-6"/><path class="recipient-check" d="m28 34 4 4 9-10"/><circle class="scan-ring" cx="34" cy="16" r="13"/></svg></li>
+          <li><span class="xeno-process-number">03</span><div><h4>Retrieve, preserve, and implant</h4><p>Retrieval and implantation depend on the organ. Some programs use machine perfusion to preserve the graft before surgery.</p></div><svg class="xeno-process-art xeno-process-art--perfusion" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="kidney-shape" d="M28 7c-8 0-14 7-14 17 0 8 4 15 11 17 6 2 10-2 10-7 0-4-3-6-6-7 6-2 8-7 6-13-1-4-3-7-7-7Z"/><path class="perfusion-path" d="M3 21h12c3 0 4 2 7 2h3m-8-4 4 4-4 4"/><circle class="perfusion-drop" r="2.2" cx="5" cy="21"/><circle class="perfusion-drop perfusion-drop--two" r="2.2" cx="5" cy="21"/></svg></li>
+          <li><span class="xeno-process-number">04</span><div><h4>Control the immune response</h4><p>Gene editing does not remove the need for immunosuppression. Researchers are studying drug combinations tailored to xenotransplantation.</p></div><svg class="xeno-process-art xeno-process-art--immune" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="immune-cell" cx="19" cy="24" r="13"/><circle class="immune-nucleus" cx="19" cy="24" r="4"/><circle class="immune-speck" cx="10" cy="18" r="1.4"/><circle class="immune-speck" cx="26" cy="15" r="1.4"/><circle class="immune-speck" cx="27" cy="31" r="1.4"/><g class="immuno-pill" transform="rotate(-34 35 25)"><rect x="28" y="20" width="16" height="10" rx="5"/><path d="M36 20v10"/></g></svg></li>
+          <li><span class="xeno-process-number">05</span><div><h4>Continue long-term surveillance</h4><p>Follow-up tracks organ function, biopsies, antibodies, infections, and possible porcine pathogens. Guidance calls for long-term or lifelong monitoring, even after the graft is removed.</p></div><svg class="xeno-process-art xeno-process-art--monitor" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect class="monitor-frame" x="7" y="8" width="34" height="30" rx="2"/><path class="monitor-grid" d="M12 16h24M12 31h24"/><path class="monitor-pulse" d="M10 24h7l4-7 5 14 4-7h8"/><circle class="monitor-scan" cx="10" cy="24" r="2"/><circle class="monitor-alert" cx="35" cy="12" r="3"/></svg></li>
+        </ol>
+      </section>
       <section id="xeno-case" class="case-study" hidden aria-labelledby="case-heading">
         <h3 id="case-heading">One recipient’s clinical course</h3>
         <div role="group" aria-label="Clinical timeline">

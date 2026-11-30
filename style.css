@@ -14,6 +14,33 @@ dialog{position:fixed;max-width:600px;width:calc(100% - 32px);max-height:min(86d
 @media(max-width:420px){:root{--top-height:58px}.brand{font-size:10px;letter-spacing:.15em}.brand small{font-size:7px}.brand-mark{width:23px;height:23px}.scene-heading{top:19px}.scene-heading h1{font-size:34px}.scene-heading p{font-size:9px;max-width:210px}.scene-status{max-width:calc(100% - 24px);left:12px;right:auto;bottom:70px}.concept-tab{gap:6px;padding:6px}.concept-tab b{font-size:9px}.insight-panel{padding:22px 18px}.tradeoffs{gap:7px}.tradeoffs section+section{padding-left:8px}.anatomy-list{gap:0}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
 
+.shortage-visual{margin:18px 0 20px;padding:10px;background:#f8f7fb;color:#211a32;border:1px solid #d8d1e7;box-shadow:5px 5px 0 #8b6eb733;font-family:var(--font)}
+.shortage-stage{position:relative;height:auto;min-height:0;overflow:visible;background:transparent;border:0}
+#shortage-art{display:none;position:absolute;inset:0;width:100%;height:100%;z-index:1;overflow:hidden}
+.stage-caption{position:absolute;left:9px;bottom:7px;color:#51436b;font-size:9px;font-weight:650}
+.stage-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding-top:9px}
+.stage-stat{padding:7px 8px;background:#eeeaf5;border-left:2px solid #8064bd;min-height:46px}
+.stage-stat strong{display:block;color:#33244c;font-size:14px;line-height:1.1;font-variant-numeric:tabular-nums}
+.stage-stat span{display:block;margin-top:4px;color:#665b78;font-size:8px;line-height:1.3}
+.stage-controls{display:flex;align-items:center;justify-content:center;gap:9px;padding-top:9px}
+.stage-controls button[data-viz-stage]{width:8px;height:8px;padding:0;border:1px solid #755ca1;border-radius:0;background:transparent}
+.stage-controls button[data-viz-stage][aria-pressed=true]{background:#755ca1;box-shadow:2px 2px 0 #c8b9df}
+.stage-controls #viz-pause{margin-left:8px;padding:2px 7px;border:1px solid #c9c0d7;background:#fff;color:#53436c;font:10px var(--mono)}
+.stage-source{margin:8px 0 0;color:#6d627c;font-size:8px;line-height:1.45}
+.stage-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:7px}
+.stage-links a{color:#5e467e;font-size:8px;text-decoration:underline;text-underline-offset:2px}
+.shortage-visual [hidden]{display:none}
+@media(max-width:420px){.stage-stats{gap:5px}.stage-stat{padding:6px}}
+body[data-chapter="shortage"] .viewport-wrap{background:#fff}
+body[data-chapter="shortage"] #viewport canvas,body[data-chapter="shortage"] #labels{visibility:hidden}
+body[data-chapter="shortage"] #shortage-art{display:block}
+body[data-chapter="shortage"] .scene-heading{color:#2e2241;text-shadow:0 1px 0 #fff,1px 2px 0 #fff}
+body[data-chapter="shortage"] .scene-heading .eyebrow{color:#735a9a}
+body[data-chapter="shortage"] .scene-heading p{color:#56496a}
+body[data-chapter="shortage"] .scene-status{color:#51436b;background:#ffffffd9;border-color:#9d8bb955}
+body[data-chapter="shortage"] .scene-status .pulse{background:#8064bd;box-shadow:0 0 9px #8064bd66}
+body[data-chapter="shortage"] .view-tools,body[data-chapter="shortage"] .fullscreen-button{display:none}
+
 /* Keep the introductory title above the patient and the labels off the anatomy. */
 .scene-heading h1 { font-size: clamp(32px, 3.6vw, 54px); }
 .scene-status { top: auto; bottom: 86px; }
@@ -45,6 +72,27 @@ dialog{position:fixed;max-width:600px;width:calc(100% - 32px);max-height:min(86d
 .case-study p { color:#d0dcd9;font-size:13px;line-height:1.6; }
 .case-study a,.case-study summary { color:var(--mint-bright);font-size:12px; }
 .case-study details { margin-top:14px; } .case-study summary { cursor:pointer; }
+.xeno-process{margin:3px 0 20px;padding:13px 0 3px;border-top:1px solid var(--line)}
+.xeno-process[hidden]{display:none}
+.xeno-process-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}
+.xeno-process-heading h3{margin:0;color:#e1e9e5;font-size:14px;font-weight:500}
+.xeno-process-heading>span{color:var(--mint);font:8px var(--mono);letter-spacing:.08em}
+.xeno-process ol{position:relative;display:grid;gap:5px;margin:0;padding:0;list-style:none}
+.xeno-process ol::before{content:"";position:absolute;top:13px;bottom:16px;left:10px;border-left:1px solid #8ccdbb36}
+.xeno-process li{position:relative;display:grid;grid-template-columns:21px minmax(0,1fr) 38px;align-items:center;gap:8px;padding:7px 6px;border:1px solid #8ccdbb19;background:#8ccdbb06}
+.xeno-process-number{z-index:1;display:grid;place-items:center;width:20px;height:20px;border:1px solid #8ccdbb68;border-radius:50%;background:#182a2e;color:var(--mint);font:8px var(--mono)}
+.xeno-process h4{margin:1px 0 4px;color:#dfe8e4;font-size:11px;font-weight:600}
+.xeno-process p{margin:0;color:#aebfba;font-size:10px;line-height:1.55}
+.xeno-process-art{width:38px;height:42px;overflow:visible;fill:none;stroke:#a9c0b6;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dna-strand{stroke-width:2}
+.dna-strand--mint{stroke:#8ccdbb}.dna-strand--rose{stroke:#e99282}.dna-rung{stroke:#91aaa2;stroke-width:1.15;opacity:.72}.dna-rung:nth-of-type(4){animation:gene-rung 2.8s ease-in-out infinite}
+.edit-spark{fill:#e0be83;stroke:#192a2e;stroke-width:1;transform-box:fill-box;transform-origin:center;animation:edit-flash 2.4s ease-in-out infinite}
+.recipient-head{fill:#8ccdbb35;stroke:#8ccdbb}.recipient-body{stroke:#8ccdbb;stroke-width:2}.antibody-mark{stroke:#e99282;stroke-width:2}.recipient-check{stroke:#e0be83;stroke-width:2}.scan-ring{stroke:#e9928266;stroke-dasharray:2 4;transform-box:fill-box;transform-origin:center;animation:screen-pulse 3s ease-out infinite}
+.kidney-shape{fill:#e9928224;stroke:#e99282;stroke-width:2}.perfusion-path{stroke:#8ccdbb;stroke-width:1.7;stroke-dasharray:3 3;animation:perfusion-flow 1.8s linear infinite}.perfusion-drop{fill:#a8d2c6;stroke:#182a2e;stroke-width:.7;animation:perfusion-drop 2.2s ease-in-out infinite}.perfusion-drop--two{animation-delay:1.1s}
+.immune-cell{fill:#e992821c;stroke:#e99282;animation:immune-beat 3.6s ease-in-out infinite}.immune-nucleus{fill:#e9928266;stroke:#e99282}.immune-speck{fill:#e0be83;stroke:none}.immuno-pill{stroke:#a8d2c6;stroke-width:1.5;transform-box:fill-box;transform-origin:center;transform:rotate(-32deg);animation:pill-rock 3.8s ease-in-out infinite}.immuno-pill rect{fill:#8ccdbb24}
+.monitor-frame{stroke:#8ccdbb;stroke-width:1.5}.monitor-grid{stroke:#8ccdbb40;stroke-width:1}.monitor-pulse{stroke:#e0be83;stroke-width:1.7}.monitor-scan{fill:#fff0bb;stroke:#192a2e;stroke-width:1;animation:monitor-sweep 2s linear infinite}.monitor-alert{fill:#e99282;stroke:#182a2e;stroke-width:1;animation:alert-blink 2.4s ease-in-out infinite}
+@keyframes gene-rung{0%,100%{opacity:.45}50%{opacity:1;stroke:#e0be83}}@keyframes edit-flash{0%,100%{scale:.6;opacity:.5}50%{scale:1.2;opacity:1}}@keyframes screen-pulse{0%{scale:.78;opacity:.7}100%{scale:1.2;opacity:0}}@keyframes perfusion-flow{to{stroke-dashoffset:-12}}@keyframes perfusion-drop{0%{translate:0 0;opacity:0}20%{opacity:1}85%{opacity:1}100%{translate:17px 0;opacity:0}}@keyframes immune-beat{0%,100%{scale:1;opacity:.78}50%{scale:1.07;opacity:1}}@keyframes pill-rock{0%,100%{rotate:0deg}50%{rotate:8deg}}@keyframes monitor-sweep{0%{translate:0 0;opacity:0}15%,75%{opacity:1}100%{translate:26px 0;opacity:0}}@keyframes alert-blink{0%,70%,100%{opacity:.5}78%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.xeno-process-art *, .xeno-process-art{animation:none!important}}
 
 /* The meeting app overlays captions at the top center of the shared window. */
 :root { --caption-height: clamp(104px, calc(11vh + 24px), 136px); --top-height: var(--caption-height); }
@@ -54,3 +102,130 @@ dialog{position:fixed;max-width:600px;width:calc(100% - 32px);max-height:min(86d
   :root { --caption-height: 84px; --top-height: calc(var(--caption-height) + 48px); }
   .topbar { padding-top: var(--caption-height); }
 }
+
+/* Editorial 2.5D illustration, isolated to the donor-shortage chapter. */
+#shortage-art .art-stage{opacity:0;transform:translateY(13px) scale(.985);transform-origin:center;transition:opacity .85s ease,transform .95s cubic-bezier(.2,.7,.2,1)}
+#shortage-art[data-stage="0"] [data-art-stage="0"],
+#shortage-art[data-stage="1"] [data-art-stage="1"],
+#shortage-art[data-stage="2"] [data-art-stage="2"]{opacity:1;transform:translateY(0) scale(1)}
+#shortage-art .patient-plate{transform-box:fill-box;transform-origin:center;animation:plate-drift 5.8s ease-in-out infinite}
+#shortage-art .assessment-path{stroke-dasharray:7 11;animation:assessment-flow 2.7s linear infinite}
+#shortage-art .travel-dot{animation:patient-flow 5.4s ease-in-out infinite alternate}
+#shortage-art .orbit-line{stroke-dasharray:5 11;animation:orbit-drift 12s linear infinite}
+#shortage-art .orbit-marker{transform-box:view-box}
+#shortage-art .global-network{transform-box:fill-box;transform-origin:center;animation:network-drift 7.5s ease-in-out infinite alternate}
+#shortage-art .global-earth{transform-box:fill-box;transform-origin:center;animation:earth-drift 6.2s ease-in-out infinite alternate}
+#shortage-art .china-outline{transform-box:fill-box;transform-origin:center;animation:china-map-drift 7.2s ease-in-out infinite alternate}
+#shortage-art .china-region-pulse{transform-box:fill-box;transform-origin:center;animation:map-pulse 2.8s ease-out infinite}
+#shortage-art .stage-note-title{fill:#57466f;font:600 12px ui-monospace,monospace;letter-spacing:1.2px}
+#shortage-art .stage-note-copy{fill:#554a65;font:13px ui-sans-serif,system-ui,sans-serif}
+#shortage-art .need-ring{animation:ring-breathe 3.8s ease-in-out infinite alternate}
+#shortage-art .journey-step{opacity:0;transform:translateY(15px)}
+#shortage-art[data-stage="0"] .journey-step{animation:journey-enter .75s cubic-bezier(.2,.7,.2,1) both}
+#shortage-art[data-stage="0"] .journey-step--two{animation-delay:3.2s}
+#shortage-art[data-stage="0"] .journey-step--three{animation-delay:6.6s}
+#shortage-art .journey-patient{transform-box:fill-box;transform-origin:center bottom;animation:patient-breathe 5.2s ease-in-out infinite}
+#shortage-art .journey-patient--listed{animation-delay:1.1s}
+#shortage-art .journey-kidney{transform-box:fill-box;transform-origin:center;animation:kidney-beat 3.4s ease-in-out infinite}
+#shortage-art .kidney-icon-ring{transform-box:fill-box;transform-origin:center;animation:kidney-ring 3.4s ease-out infinite}
+#shortage-art .kidney-leader{stroke-dasharray:3 5;animation:assessment-flow 2.2s linear infinite}
+#shortage-art[data-stage="0"] .consultation-icon{animation:consultation-drift 5.4s ease-in-out 3.7s infinite alternate}
+#shortage-art[data-stage="0"] .immunosuppression-icon{transform-box:fill-box;transform-origin:center;animation:medication-settle .9s cubic-bezier(.2,.75,.2,1) 3.6s both, medication-drift 4s ease-in-out 4.5s infinite}
+#shortage-art[data-stage="0"] .waitlist-document{transform-box:fill-box;transform-origin:center bottom;animation:document-register .9s cubic-bezier(.2,.75,.2,1) 7s both}
+#shortage-art[data-stage="0"] .waitlist-check{transform-box:fill-box;transform-origin:center;opacity:0;animation:check-register .45s cubic-bezier(.2,.8,.2,1) 7.8s both}
+#shortage-art .journey-index{fill:#866fa6;font:600 13px ui-monospace,monospace;letter-spacing:1px}
+#shortage-art .journey-title{fill:#35294a;font:600 14px ui-monospace,monospace;letter-spacing:.8px}
+#shortage-art .journey-copy{fill:#51465e;font:14px ui-sans-serif,system-ui,sans-serif}
+#shortage-art .journey-copy--muted{fill:#786d85;font-size:12px}
+#shortage-art .journey-connector{fill:none;stroke:#ab9bc4;stroke-width:1.6;stroke-dasharray:4 7;animation:assessment-flow 2.5s linear infinite}
+#shortage-art .journey-arrow{fill:none;stroke:#8d78af;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#shortage-art .journey-progress{fill:none;stroke:#d8d0e5;stroke-width:1}
+#shortage-art .journey-progress-dot{fill:#8b72b0;animation:journey-travel 12s cubic-bezier(.4,0,.3,1) infinite}
+#shortage-art[data-stage="2"] .art-stage--china g[transform^="translate(900"] path:nth-of-type(2),
+#shortage-art[data-stage="2"] .art-stage--china g[transform^="translate(900"] path:nth-of-type(3),
+#shortage-art[data-stage="2"] .art-stage--china g[transform^="translate(900"] path:nth-of-type(4){transform-box:fill-box;transform-origin:bottom;animation:bar-rise 1.1s cubic-bezier(.2,.75,.2,1) both}
+#shortage-art[data-stage="2"] .art-stage--china g[transform^="translate(900"] path:nth-of-type(3){animation-delay:.12s}
+#shortage-art[data-stage="2"] .art-stage--china g[transform^="translate(900"] path:nth-of-type(4){animation-delay:.24s}
+#shortage-art.is-paused *,#shortage-art.is-paused *::before,#shortage-art.is-paused *::after{animation-play-state:paused!important}
+@keyframes plate-drift{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes assessment-flow{to{stroke-dashoffset:-36}}
+@keyframes patient-flow{to{translate:490px 0}}
+@keyframes orbit-drift{to{stroke-dashoffset:-64}}
+@keyframes network-drift{from{translate:0 0;scale:.985}to{translate:0 -4px;scale:1.015}}
+@keyframes earth-drift{from{translate:0 0;scale:.99}to{translate:0 -5px;scale:1.015}}
+@keyframes ring-breathe{to{stroke-opacity:.52}}
+@keyframes map-pulse{0%{scale:.7;opacity:.75}100%{scale:2.1;opacity:0}}
+@keyframes china-map-drift{0%{transform:translateY(0)}100%{transform:translateY(-3px)}}
+@keyframes bar-rise{from{scale:1 .08}to{scale:1 1}}
+@keyframes journey-enter{to{opacity:1;transform:translateY(0)}}
+@keyframes journey-travel{0%,8%{translate:0 0}32%,43%{translate:460px 0}72%,82%{translate:950px 0}100%{translate:950px 0}}
+@keyframes patient-breathe{0%,100%{translate:0 0}50%{translate:0 -2px}}
+@keyframes kidney-beat{0%,100%{scale:1}18%{scale:1.055}32%{scale:1}48%{scale:1.035}61%{scale:1}}
+@keyframes kidney-ring{0%,100%{scale:.93;opacity:.22}35%{scale:1.09;opacity:.62}60%{scale:.98;opacity:.34}}
+@keyframes consultation-drift{from{translate:0 0}to{translate:0 -3px}}
+@keyframes medication-settle{from{opacity:0;scale:.72;rotate:-12deg}to{opacity:1;scale:1;rotate:0deg}}
+@keyframes medication-drift{0%,100%{translate:0 0}50%{translate:0 -2px}}
+@keyframes document-register{from{opacity:0;translate:0 12px;scale:.92}to{opacity:1;translate:0 0;scale:1}}
+@keyframes check-register{from{opacity:0;scale:.5}to{opacity:1;scale:1}}
+@media(prefers-reduced-motion:reduce){#shortage-art *{animation:none!important;transition:none!important}#shortage-art[data-stage="0"] .journey-step{opacity:1;transform:none}}
+
+/* Historical chapter shares the atlas palette and editorial typography. */
+body[data-chapter="history"] #viewport canvas,
+body[data-chapter="history"] #labels,
+body[data-chapter="history"] .view-tools,
+body[data-chapter="history"] .scene-status,
+body[data-chapter="history"] .bottom-hint{visibility:hidden}
+body[data-chapter="history"] .scene-heading{max-width:calc(100% - 64px)}
+body[data-chapter="history"] .scene-heading p{max-width:560px}
+.history-timeline{position:absolute;inset:205px 32px 30px;z-index:3;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#405653 transparent;padding-right:12px}
+.history-timeline[hidden],.history-guide[hidden]{display:none}
+.history-instruction{display:flex;justify-content:space-between;gap:12px;margin:0 0 24px;color:var(--muted);font:11px var(--mono);letter-spacing:.06em;line-height:1.6}
+.history-instruction span{white-space:nowrap;color:var(--mint)}
+.history-timeline ol{list-style:none;margin:0;padding:0}
+.history-event{position:relative;display:grid;grid-template-columns:80px minmax(0,1fr);gap:20px;padding-bottom:22px}
+.history-event::before{content:"";position:absolute;left:88px;top:12px;bottom:-12px;border-left:1px solid #8ccdbb35}
+.history-event:last-child::before{bottom:24px}
+.history-event::after{content:"";position:absolute;left:84px;top:14px;width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 5px #16272c}
+.history-year{padding-top:11px;color:var(--mint);font:14px var(--mono);font-variant-numeric:tabular-nums}
+.history-event details{border:1px solid var(--line);background:#15272bd9}
+.history-event details[open]{border-color:#8ccdbb66;background:#1b3033}
+.history-event summary{position:relative;cursor:pointer;list-style:none;padding:14px 36px 14px 16px}
+.history-event summary::-webkit-details-marker{display:none}
+.history-event summary::after{content:"+";position:absolute;right:14px;top:24px;color:var(--mint);font:18px var(--mono)}
+.history-event details[open] summary::after{content:"−"}
+.history-event summary:hover{background:#8ccdbb08}
+.history-event summary:focus-visible,.history-timeline:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.history-kind{display:block;color:var(--salmon);font:10px var(--mono);letter-spacing:.06em;line-height:1.5}
+.history-event strong{display:block;margin:6px 0;color:var(--ink);font-size:18px;font-weight:500;line-height:1.25;letter-spacing:-.025em}
+.history-subtitle{color:#a8bbb5;font-size:12px;line-height:1.5}
+.history-detail{padding:0 16px 17px}
+.history-detail p{color:#c6d5d0;font-size:14px;line-height:1.7;margin:0 0 12px}
+.history-detail .history-limit{border-left:2px solid var(--amber);padding-left:12px;font-size:13px;color:#b8c8c1}
+.history-limit b{display:block;color:var(--amber);font-size:12px;font-weight:500;margin-bottom:3px}
+.history-detail a,.history-guide a{color:var(--mint-bright);font-size:12px;line-height:1.5;text-underline-offset:3px}
+.history-footnote{color:#93a9a2;font-size:12px;line-height:1.7;margin-top:10px}
+.history-guide h3{font-size:16px;font-weight:500;margin:22px 0 16px}
+.history-guide article{border-top:1px solid var(--line);padding:16px 0}
+.history-guide article span{font:10px var(--mono);letter-spacing:.08em;color:var(--mint)}
+.history-guide h4{font-size:16px;font-weight:500;margin:8px 0}
+.history-guide p{font-size:13px;line-height:1.7;color:#b8c8c1;margin:0}
+.history-guide .history-guide-note{border-left:2px solid var(--amber);padding-left:12px;margin:8px 0 18px}
+@media(max-width:1260px){.history-timeline{inset:235px 22px 24px}.history-event{grid-template-columns:66px minmax(0,1fr);gap:16px}.history-event::before{left:73px}.history-event::after{left:69px}.history-year{font-size:12px}.history-instruction{font-size:10px;flex-wrap:wrap}}
+@media(max-width:760px){body[data-chapter="history"] .scene-heading{max-width:calc(100% - 40px)}body[data-chapter="history"] .scene-heading h1{font-size:34px}.history-timeline{inset:210px 20px 60px;padding-right:6px}.history-event strong{font-size:16px}.history-event summary{padding-left:12px}.history-detail{padding-left:12px}.history-kind{font-size:9px}}
+@media(max-height:640px) and (min-width:761px){body[data-chapter="history"] .scene-heading{top:20px}body[data-chapter="history"] .scene-heading h1{font-size:32px;margin:12px 0}.history-timeline{top:165px}}
+
+.history-kidney-art{margin:20px 0 24px;padding:18px 16px 14px;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 40%,#8ccdbb18,transparent 75%)}
+.history-kidney-pair{display:flex;align-items:center;justify-content:center;gap:24px;min-height:160px}
+.history-kidney-pair img{display:block;max-width:42%;width:100px;height:160px;object-fit:contain}
+.history-kidney-art figcaption{margin-top:14px;color:var(--mint);font:10px var(--mono);letter-spacing:.06em;line-height:1.5}
+.history-kidney-art p{font-size:11px;margin-top:8px;color:var(--muted)}
+.history-guide .history-art-credit{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;line-height:1.7}
+.history-art-credit a{font-size:inherit}
+
+/* Each timeline milestone carries its own scientific illustration. */
+.history-event summary{display:flex;align-items:center;gap:16px;padding-left:14px;min-height:112px}
+.history-event-art{display:flex;align-items:center;justify-content:center;flex:0 0 72px;min-height:84px;border:1px solid #8ccdbb18;border-radius:4px;background:#8ccdbb0a}
+.history-event-art img{display:block;width:64px;height:76px;object-fit:contain;padding:5px}
+.history-event-copy{display:block;min-width:0}
+@media(max-width:980px){.history-event summary{gap:10px;padding-left:10px}.history-event-art{flex-basis:52px;min-height:68px}.history-event-art img{width:48px;height:60px}}
+@media(max-width:420px){.history-event summary{flex-wrap:wrap;gap:8px}.history-event-copy{flex-basis:100%}.history-event-art{min-height:52px}.history-event-art img{height:48px}.history-event strong{font-size:16px}}

@@ -7,6 +7,18 @@
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const steps = [
     {
+      kicker:'DEBATE CONTEXT', title:'Why look beyond human donors?',
+      lead:'More people need a kidney transplant than there are suitable donor kidneys. Some patients spend years on dialysis while they wait. A pig kidney could expand the supply, but availability is only the first hurdle.',
+      note:'Immune rejection occurs when the recipient’s immune system recognizes pig tissue as foreign and attacks the graft. Cross-species infection is a separate risk: a donor animal could carry a pathogen that infects the recipient. These risks make graft monitoring, donor screening, and long-term follow-up essential.',
+      concept:'xeno', status:'CONTEXT · DONOR ORGAN SHORTAGE', cam:[5.5,7.8,10.4], target:[0,1.35,-.35]
+    },
+    {
+      kicker:'HISTORICAL MILESTONES', title:'How did we reach kidney trials?',
+      lead:'Progress depended on donor engineering, organ preservation, and immune control. Explore the milestones and the limits of each result.',
+      note:'A functioning graft is a milestone, not proof of a cure. Animal studies, human decedent models, living recipients, and formal trials provide different levels of evidence.',
+      concept:'xeno', status:'HISTORY · SELECTED EVIDENCE THROUGH NOV 2026', cam:[5.5,7.8,10.4], target:[0,1.35,-.35]
+    },
+    {
       kicker:'THE CLINICAL PROBLEM', title:'Waiting for a donor kidney',
       lead:'For a person with end-stage kidney disease, a donor kidney can restore enough function to stop dialysis. Some patients face a long wait for a suitable organ.',
       note:'The kidneys sit behind the abdominal cavity. The right kidney is usually slightly lower than the left, and both hila face inward toward the midline.',
@@ -630,17 +642,20 @@
   document.querySelectorAll('[data-case-day]').forEach(button => {
     button.addEventListener('click', () => showCaseDay(button.dataset.caseDay));
   });
-  function setStep(index,immediate=false){currentStep=Math.max(0,Math.min(steps.length-1,index));const data=steps[currentStep];selectedPart=null;document.querySelectorAll('[data-part]').forEach(button=>button.classList.remove('selected'));$('chapter-counter').innerHTML=`${String(currentStep+1).padStart(2,'0')} <i>/</i> ${String(steps.length).padStart(2,'0')}`;$('step-index').textContent=`${String(currentStep+1).padStart(2,'0')} — ${String(steps.length).padStart(2,'0')}`;$('section-kicker').textContent=data.kicker;$('panel-title').textContent=data.title;$('panel-lead').textContent=data.lead;$('clinical-note').querySelector('p').textContent=data.note;$('hero-title').innerHTML=currentStep===0?'Kidney replacement<br><em>Two approaches</em>':currentStep===1?'Xenotransplantation':currentStep===2?'Bioengineering':currentStep===3?'Comparing the approaches':'Research priorities';$('hero-deck').textContent=currentStep===0?'Which approach could expand the organ supply while providing safe, lasting kidney function?':data.lead;document.querySelectorAll('.chapter').forEach(b=>b.classList.toggle('active',Number(b.dataset.step)===currentStep));showOverlay=currentStep!==0;setConcept(data.concept);
-    $('xeno-case').hidden = currentStep !== 1;
+  function setStep(index,immediate=false){currentStep=Math.max(0,Math.min(steps.length-1,index));const data=steps[currentStep];document.body.dataset.chapter=currentStep===0?'shortage':currentStep===1?'history':'anatomy';selectedPart=null;document.querySelectorAll('[data-part]').forEach(button=>button.classList.remove('selected'));$('chapter-counter').innerHTML=`${String(currentStep+1).padStart(2,'0')} <i>/</i> ${String(steps.length).padStart(2,'0')}`;$('step-index').textContent=`${String(currentStep+1).padStart(2,'0')} — ${String(steps.length).padStart(2,'0')}`;$('section-kicker').textContent=data.kicker;$('panel-title').textContent=data.title;$('panel-lead').textContent=data.lead;$('clinical-note').querySelector('p').textContent=data.note;$('shortage-visual').hidden=currentStep!==0;document.querySelector('.concept-switch').hidden=currentStep===0||currentStep===1;document.querySelector('.concept-copy').hidden=currentStep===0||currentStep===1;document.querySelector('.anatomy-picker').hidden=currentStep===0||currentStep===1;$('hero-title').innerHTML=currentStep===0?'The donor organ shortage':currentStep===1?'The road to kidney trials':currentStep===2?'Kidney replacement<br><em>Two approaches</em>':currentStep===3?'Xenotransplantation':currentStep===4?'Bioengineering':currentStep===5?'Comparing the approaches':'Research priorities';$('hero-deck').textContent=currentStep===0?'What would make a new source of kidneys safe enough for patients waiting for a transplant?':currentStep===2?'Which approach could expand the organ supply while providing safe, lasting kidney function?':data.lead;document.querySelectorAll('.chapter').forEach(b=>b.classList.toggle('active',Number(b.dataset.step)===currentStep));showOverlay=currentStep>=3;setConcept(data.concept);
+    $('history-timeline').hidden = currentStep !== 1;
+    $('history-guide').hidden = currentStep !== 1;
+    $('xeno-process').hidden = currentStep !== 3;
+    $('xeno-case').hidden = currentStep !== 3;
     pigMaterial.emissive.setHex(0x000000);
-    if (currentStep === 1) showCaseDay('0');
+    if (currentStep === 3) showCaseDay('0');
     $('scene-status-text').textContent=data.status;const target=new T.Vector3(...data.target),position=new T.Vector3(...data.cam);if(immediate||reducedMotion.matches){controls.target.copy(target);camera.position.copy(position);camera.lookAt(target);controls.update();transition=null;}else transition={fromPos:camera.position.clone(),toPos:position,fromTarget:controls.target.clone(),toTarget:target,start:performance.now(),duration:850};}
   document.querySelectorAll('.chapter').forEach(b=>b.addEventListener('click',()=>{setStep(Number(b.dataset.step));if(innerWidth<=760){document.body.classList.remove('nav-open');document.body.classList.add('panel-open');}}));
   document.querySelectorAll('[data-concept]').forEach(button => button.addEventListener('click', () => {
-    setStep(button.dataset.concept === 'xeno' ? 1 : 2);
+    setStep(button.dataset.concept === 'xeno' ? 3 : 4);
   }));
   $('show-kidneys').addEventListener('click', () => {
-    setStep(0);
+    setStep(2);
     const target = new T.Vector3(-.65, 1.17, -.16);
     const position = new T.Vector3(.30, 4.77, 1.65);
     if (reducedMotion.matches) {
@@ -666,7 +681,7 @@
   $('sources-open').addEventListener('click',()=> $('sources-dialog').showModal());$('references-open').addEventListener('click',()=> $('sources-dialog').showModal());$('sources-close').addEventListener('click',()=> $('sources-dialog').close());$('sources-dialog').addEventListener('click',e=>{if(e.target===$('sources-dialog'))$('sources-dialog').close();});
   document.querySelectorAll('[data-part]').forEach(button=>button.addEventListener('click',()=>focusPart(button.dataset.part)));
   function focusPart(part){const native = part === 'left' || part === 'right';
-    if (!native && !showOverlay) setStep(1, true);
+    if (!native && !showOverlay) setStep(3, true);
     const p=anchorVectors[part];if(!p)return;selectedPart=part;document.querySelectorAll('[data-part]').forEach(b=>b.classList.toggle('selected',b.dataset.part===part));const target=p.clone();let direction=camera.position.clone().sub(controls.target).normalize();let dist=part==='kidney'?2.05:2.35;transition={fromPos:camera.position.clone(),toPos:target.clone().addScaledVector(direction,dist),fromTarget:controls.target.clone(),toTarget:target,start:performance.now(),duration:650};}
   document.addEventListener('keydown',e=>{if($('sources-dialog').open)return;if(e.key==='ArrowRight'){setStep(currentStep+1);e.preventDefault();}if(e.key==='ArrowLeft'){setStep(currentStep-1);e.preventDefault();}if(e.key.toLowerCase()==='f'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();$('fullscreen').click();}});
   viewport.addEventListener('pointerdown',e=>{pointerDown={x:e.clientX,y:e.clientY};});viewport.addEventListener('pointerup',e=>{if(!pointerDown||Math.hypot(e.clientX-pointerDown.x,e.clientY-pointerDown.y)>6){pointerDown=null;return;}pointerDown=null;const rect=renderer.domElement.getBoundingClientRect();pointer.x=((e.clientX-rect.left)/rect.width)*2-1;pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObjects(showOverlay ? [...selectable, kidney, aorta, vein, ureter] : selectable,false)[0];if(hit?.object.userData.part)focusPart(hit.object.userData.part);});
@@ -679,7 +694,7 @@
   function animateLabels() {
     const width = viewport.clientWidth;
     const height = viewport.clientHeight;
-    const closeView = currentStep === 1 || currentStep === 2;
+    const closeView = currentStep === 3 || currentStep === 4;
     for (const [key, element] of Object.entries(labelElements)) {
       const projected = anchorVectors[key].clone().project(camera);
       const x = (projected.x * .5 + .5) * width;
@@ -701,6 +716,43 @@
       element.style.setProperty('--leader-angle', `${Math.atan2(y - labelY, x - labelX)}rad`);
     }
   }
-  function tick(){requestAnimationFrame(tick);const now=performance.now();if(transition){const t=Math.min(1,(now-transition.start)/transition.duration),e=t*t*(3-2*t);camera.position.lerpVectors(transition.fromPos,transition.toPos,e);controls.target.lerpVectors(transition.fromTarget,transition.toTarget,e);if(t>=1)transition=null;}if(!paused&&!reducedMotion.matches){immuneBeads.forEach(bead=>{const phase=now*.00042+bead.userData.phase;bead.position.z=.45+Math.sin(phase)*.12;bead.scale.setScalar(.84+.12*Math.sin(phase*1.3));});humanCells.children.forEach((cell,i)=>{cell.position.z=.57+.035*Math.sin(now*.0009+i);});}controls.update();animateLabels();renderer.render(scene,camera);}
-  setStep(location.hash === '#xenotransplantation' ? 1 : 0,true);tick();loading.hidden=true;
+  const shortageArt=$('shortage-art');
+  const shortageStages=[
+    {title:'A transplant begins with evaluation',stats:[['Clinical assessment','Advanced kidney disease is evaluated'],['Candidate decision','Surgery and long-term care considered'],['Waiting list','Eligible candidates are registered']]},
+    {title:'Transplants remain far below global need',stats:[['150,000+','Solid-organ transplants in 2022'],['≤10%','Of estimated global need met'],['172,397','Transplants across 93 countries in 2023'],['111,135','Kidney transplants in 2023']]},
+    {title:'China: deceased donation grew over time',stats:[['2,766 → 6,302','Deceased donors · 2015 to 2018'],['2.01 → 4.53','Donors per million · 2015 to 2018'],['6,744','Deceased donors in 2024'],['21,900+','Organs donated in 2024 · 23,905 transplants reported for 2023']]}
+  ];
+  const shortageStageDuration=14000;
+  let shortageStage=0,shortagePaused=reducedMotion.matches,shortageStarted=performance.now(),shortagePausedAt=0;
+  function setShortageStage(index){
+    shortageStage=(index+shortageStages.length)%shortageStages.length;
+    shortageStarted=performance.now();shortagePausedAt=0;
+    shortageArt.dataset.stage=String(shortageStage);
+    $('stage-caption').textContent=shortageStages[shortageStage].title;
+    $('stage-stats').replaceChildren(...shortageStages[shortageStage].stats.map(([value,label])=>{
+      const item=document.createElement('div');item.className='stage-stat';
+      const strong=document.createElement('strong');strong.textContent=value;
+      const span=document.createElement('span');span.textContent=label;item.append(strong,span);return item;
+    }));
+    document.querySelectorAll('[data-viz-stage]').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.vizStage)===shortageStage)));
+  }
+  document.querySelectorAll('[data-viz-stage]').forEach(button=>button.addEventListener('click',()=>setShortageStage(Number(button.dataset.vizStage))));
+  $('viz-pause').addEventListener('click',()=>{
+    if(shortagePaused){shortageStarted=performance.now()-shortagePausedAt;shortagePaused=false;}
+    else{shortagePausedAt=performance.now()-shortageStarted;shortagePaused=true;}
+    shortageArt.classList.toggle('is-paused',shortagePaused);
+    if(shortagePaused)shortageArt.pauseAnimations();else shortageArt.unpauseAnimations();
+    $('viz-pause').textContent=shortagePaused?'▶':'Ⅱ';
+    $('viz-pause').setAttribute('aria-label',shortagePaused?'Resume animation':'Pause animation');
+  });
+  if(shortagePaused){shortageArt.classList.add('is-paused');shortageArt.pauseAnimations();}
+  setShortageStage(0);
+  function tick(){
+    requestAnimationFrame(tick);const now=performance.now(),shortageMode=document.body.dataset.chapter==='shortage';
+    if(shortageMode&&!shortagePaused&&!reducedMotion.matches&&now-shortageStarted>shortageStageDuration)setShortageStage(shortageStage+1);
+    if(transition){const t=Math.min(1,(now-transition.start)/transition.duration),e=t*t*(3-2*t);camera.position.lerpVectors(transition.fromPos,transition.toPos,e);controls.target.lerpVectors(transition.fromTarget,transition.toTarget,e);if(t>=1)transition=null;}
+    if(!shortageMode&&!paused&&!reducedMotion.matches){immuneBeads.forEach(bead=>{const phase=now*.00042+bead.userData.phase;bead.position.z=.45+Math.sin(phase)*.12;bead.scale.setScalar(.84+.12*Math.sin(phase*1.3));});humanCells.children.forEach((cell,i)=>{cell.position.z=.57+.035*Math.sin(now*.0009+i);});}
+    if(!shortageMode){controls.update();animateLabels();renderer.render(scene,camera);}
+  }
+  setStep(location.hash === '#history' ? 1 : location.hash === '#xenotransplantation' ? 3 : 0,true);tick();loading.hidden=true;
 })();

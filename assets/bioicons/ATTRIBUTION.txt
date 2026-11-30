@@ -1,0 +1,71 @@
+kidney-1.svg and kidney-2.svg
+Author: Servier Medical Art — https://smart.servier.com/
+Source: Bioicons — https://bioicons.com/?query=kidney
+Original files: https://github.com/duerrsimon/bioicons/tree/main/static/icons/cc-by-3.0/Human_physiology/Servier
+License: Creative Commons Attribution 3.0 Unported — https://creativecommons.org/licenses/by/3.0/
+No modifications to SVG artwork; resized for display.
+
+patient.svg
+Author: Marcel Tisch
+Source: Bioicons — https://bioicons.com/?query=patient
+Original file: https://github.com/duerrsimon/bioicons/tree/main/static/icons/cc-0/Human_physiology/Marcel_Tisch
+License: CC0 — https://creativecommons.org/publicdomain/zero/1.0/
+
+Examination_Woman.svg
+Author: Database Center for Life Science (DBCLS)
+Source: Bioicons — https://bioicons.com/?query=examination
+Original file: https://github.com/duerrsimon/bioicons/tree/main/static/icons/cc-by-4.0/People-Other/DBCLS
+License: Creative Commons Attribution 4.0 International — https://creativecommons.org/licenses/by/4.0/
+Modification: Removed Adobe-only wrapper metadata; the illustration is unchanged.
+
+earth.svg
+Author: Servier Medical Art
+Source: Bioicons — https://bioicons.com/?query=earth
+Original file: https://github.com/duerrsimon/bioicons/tree/main/static/icons/cc-by-3.0/General_items/Servier
+License: Creative Commons Attribution 3.0 Unported — https://creativecommons.org/licenses/by/3.0/
+
+Network.svg
+Author: Chenxin Li
+Source: Bioicons — https://bioicons.com/?query=network
+Original file: https://github.com/duerrsimon/bioicons/tree/main/static/icons/cc-by-4.0/Chemo-_and_Bioinformatics/ChenxinLi
+License: Creative Commons Attribution 4.0 International — https://creativecommons.org/licenses/by/4.0/
+Modification: Removed the white background rectangle for transparent compositing.
+
+pill_purple.svg
+Author: Marcel Tisch
+Source: Bioicons — https://bioicons.com/?query=pill
+Original file: https://github.com/duerrsimon/bioicons/tree/main/static/icons/cc-0/Human_physiology/Marcel_Tisch
+License: CC0 — https://creativecommons.org/publicdomain/zero/1.0/
+
+Document.svg
+Author: OpenClipart
+Source: Bioicons — https://bioicons.com/?query=document
+Original file: https://github.com/duerrsimon/bioicons/tree/main/static/icons/cc-0/General_items/OpenClipart
+License: CC0 — https://creativecommons.org/publicdomain/zero/1.0/
+
+Timeline illustrations (original SVGs, resized only):
+dna.svg
+Author: Servier Medical Art
+Source: https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Nucleic_acids/Servier/dna-1.svg
+License: https://creativecommons.org/licenses/by/3.0/
+
+monkey.svg
+Author: Servier Medical Art
+Source: https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-by-3.0/Animals/Servier/monkey.svg
+License: https://creativecommons.org/licenses/by/3.0/
+
+scaffold.svg
+Author: Marcel Tisch
+Source: https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-0/Cell_culture/Marcel_Tisch/microporous-scaffold.svg
+License: https://creativecommons.org/publicdomain/zero/1.0/
+
+virus.svg
+Author: Marcel Tisch
+Source: https://github.com/duerrsimon/bioicons/blob/main/static/icons/cc-0/Viruses/Marcel_Tisch/virus-sketch.svg
+License: https://creativecommons.org/publicdomain/zero/1.0/
+
+
+China outline map
+Source: acidus99/Locator-Maps, svgs/cn.svg — https://github.com/acidus99/Locator-Maps
+License: Public domain (as stated in the source SVG).
+Modification: Extracted the China-highlighted territory from the locator map, cropped and restyled for the China donor-statistics scene.
