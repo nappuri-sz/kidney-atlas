@@ -650,7 +650,7 @@
     pigMaterial.emissive.setHex(0x000000);
     if (currentStep === 3) showCaseDay('0');
     $('scene-status-text').textContent=data.status;const target=new T.Vector3(...data.target),position=new T.Vector3(...data.cam);if(immediate||reducedMotion.matches){controls.target.copy(target);camera.position.copy(position);camera.lookAt(target);controls.update();transition=null;}else transition={fromPos:camera.position.clone(),toPos:position,fromTarget:controls.target.clone(),toTarget:target,start:performance.now(),duration:850};}
-  document.querySelectorAll('.chapter').forEach(b=>b.addEventListener('click',()=>{setStep(Number(b.dataset.step));if(innerWidth<=760){document.body.classList.remove('nav-open');document.body.classList.add('panel-open');}}));
+  document.querySelectorAll('.chapter').forEach(b=>b.addEventListener('click',()=>{setStep(Number(b.dataset.step));if(innerWidth<=760){document.body.classList.remove('nav-open');document.body.classList.add('panel-open');syncPanelButtons();}}));
   document.querySelectorAll('[data-concept]').forEach(button => button.addEventListener('click', () => {
     setStep(button.dataset.concept === 'xeno' ? 3 : 4);
   }));
@@ -676,8 +676,30 @@
     if (document.fullscreenElement) document.exitFullscreen();
     else document.documentElement.requestFullscreen?.();
   });
-  $('nav-toggle').addEventListener('click',()=>document.body.classList.toggle('nav-open'));
-  $('insight-toggle').addEventListener('click',()=>document.body.classList.toggle('panel-open'));
+  function syncPanelButtons(){
+    const mobile=innerWidth<=760;
+    const navOpen=mobile?document.body.classList.contains('nav-open'):!document.body.classList.contains('nav-collapsed');
+    const panelOpen=mobile?document.body.classList.contains('panel-open'):!document.body.classList.contains('panel-collapsed');
+    const navButton=$('nav-toggle'),panelButton=$('insight-toggle');
+    navButton.setAttribute('aria-expanded',String(navOpen));
+    navButton.setAttribute('aria-label',navOpen?'Collapse chapter menu':'Show chapter menu');
+    navButton.title=navOpen?'Collapse chapter menu':'Show chapter menu';
+    panelButton.setAttribute('aria-expanded',String(panelOpen));
+    panelButton.setAttribute('aria-label',panelOpen?'Collapse information panel':'Show information panel');
+    panelButton.title=panelOpen?'Collapse information panel':'Show information panel';
+  }
+  $('nav-toggle').addEventListener('click',()=>{
+    const mobile=innerWidth<=760;
+    document.body.classList.toggle(mobile?'nav-open':'nav-collapsed');
+    syncPanelButtons();
+  });
+  $('insight-toggle').addEventListener('click',()=>{
+    const mobile=innerWidth<=760;
+    document.body.classList.toggle(mobile?'panel-open':'panel-collapsed');
+    syncPanelButtons();
+  });
+  window.addEventListener('resize',syncPanelButtons);
+  syncPanelButtons();
   $('sources-open').addEventListener('click',()=> $('sources-dialog').showModal());$('references-open').addEventListener('click',()=> $('sources-dialog').showModal());$('sources-close').addEventListener('click',()=> $('sources-dialog').close());$('sources-dialog').addEventListener('click',e=>{if(e.target===$('sources-dialog'))$('sources-dialog').close();});
   document.querySelectorAll('[data-part]').forEach(button=>button.addEventListener('click',()=>focusPart(button.dataset.part)));
   function focusPart(part){const native = part === 'left' || part === 'right';
